@@ -1,0 +1,90 @@
+<mat-card>
+  <mat-card-title class="page-title">
+    <div class="d-flex justify-space-between px-2">
+      <h2>IPTV customers</h2>
+      <button mat-raised-button color="primary" routerLink="/ip-tv/add">Add Customer</button>
+    </div>
+  </mat-card-title>
+
+  <mat-card-content>
+    <div class="filters-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Show</mat-label>
+        <mat-select [(ngModel)]="filters.page_size" (selectionChange)="onFilterChange()">
+          <mat-option *ngFor="let size of [10,20,30,50,100]" [value]="size">{{ size }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search...</mat-label>
+        <input matInput [(ngModel)]="filters.q" (input)="onFilterChange()">
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <table class="customer-table">
+      <thead>
+        <tr>
+          <th>Full name</th>
+          <th>User name</th>
+          <th>Activator name</th>
+          <th>Branch</th>
+          <th>Profile</th>
+          <th>Expiration Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of customers">
+          <td>{{ user.first_name }} {{ user.last_name }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ getActivatorName(user) }}</td>
+          <td>{{ user.activated_by?.branch?.name || 'Unknown' }}</td>
+          <td>{{ getProfileName(user.profile_id) }}</td>
+          <td>{{ user.expired_date }}</td>
+          <td>
+            <mat-chip [color]="getStatusColor(user.activate_status_exp)" selected>
+              {{ user.activate_status_exp }}
+            </mat-chip>
+          </td>
+          <td>
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <a mat-menu-item [routerLink]="['/ip-tv/activate', user.id]">
+                <mat-icon>receipt</mat-icon> Activate customer
+              </a>
+              <a mat-menu-item [routerLink]="['/ip-tv/edit', user.id]">
+                <mat-icon>edit</mat-icon> Edit
+              </a>
+              <button mat-menu-item (click)="openDeleteDialog(user.id)">
+                <mat-icon>delete</mat-icon> Delete
+              </button>
+            </mat-menu>
+          </td>
+        </tr>
+        <tr *ngIf="!customers.length">
+          <td colspan="8" class="text-center">No data available</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination-row">
+      <span>
+        Showing {{ totalCustomers ? (filters.page - 1) * filters.page_size + 1 : 0 }}
+        to {{ Math.min(filters.page * filters.page_size, totalCustomers) }} of {{ totalCustomers }} entries
+      </span>
+      <nav>
+        <button mat-icon-button (click)="onPageChange(filters.page - 1)" [disabled]="filters.page <= 1">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span>{{ filters.page }} / {{ totalPages }}</span>
+        <button mat-icon-button (click)="onPageChange(filters.page + 1)" [disabled]="filters.page >= totalPages">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </nav>
+    </div>
+  </mat-card-content>
+</mat-card>

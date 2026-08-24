@@ -1,0 +1,30 @@
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/ip-tv" routerLinkActive="active-link">
+        IPTV Customers
+      </a>
+      <a mat-list-item routerLink="/ip-tv/filtered/pending">
+        Pending Customers
+      </a>
+      <a mat-list-item routerLink="/ip-tv/profiles">
+        Profiles
+      </a>
+      <a mat-list-item routerLink="/ip-tv/streams">
+        Streams
+      </a>
+    </mat-nav-list>
+    <div class="logout-container">
+      <button mat-button color="warn" (click)="logout()">Logout</button>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <mat-toolbar-row>IPTV Manager</mat-toolbar-row>
+    </mat-toolbar>
+    <div class="content">
+      <router-outlet />
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

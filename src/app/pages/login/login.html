@@ -1,0 +1,26 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-title>IPTV Admin Login</mat-card-title>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="email" name="email" type="email">
+          <mat-icon matPrefix>email</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput [(ngModel)]="password" name="password" type="password">
+          <mat-icon matPrefix>lock</mat-icon>
+        </mat-form-field>
+
+        <div *ngIf="errorMsg" class="error-message">{{ errorMsg }}</div>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="loading" class="full-width">
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

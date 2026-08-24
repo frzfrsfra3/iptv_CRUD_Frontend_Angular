@@ -1,0 +1,68 @@
+<p>add works!</p>
+<mat-card>
+  <mat-card-title class="page-title">
+    <h2>Add IPTV customer</h2>
+  </mat-card-title>
+
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="first_name" />
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="last_name" />
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>User name</mat-label>
+          <input matInput formControlName="username" />
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput formControlName="phone_number" (blur)="onPhoneBlur()" />
+          <mat-icon matPrefix>phone</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="text" />
+          <mat-icon matPrefix>password</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Profile</mat-label>
+          <mat-select formControlName="profile_id">
+            <mat-option *ngFor="let p of profiles" [value]="p.id">{{ p.title }}</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>assignment_ind</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>MAC address</mat-label>
+          <input matInput formControlName="mac_address" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Device number</mat-label>
+          <input matInput formControlName="device_number" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit">Add new customer</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

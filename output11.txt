@@ -1,0 +1,2753 @@
+﻿
+=== FILTERED TREE ===
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src
+  |-- index.html
+  |-- main.server.ts
+  |-- main.ts
+  |-- server.ts
+  |-- styles.scss
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app
+  |-- app.config.server.ts
+  |-- app.config.ts
+  |-- app.html
+  |-- app.routes.server.ts
+  |-- app.routes.ts
+  |-- app.scss
+  |-- app.spec.ts
+  |-- app.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog
+  |-- confirm-dialog.html
+  |-- confirm-dialog.scss
+  |-- confirm-dialog.spec.ts
+  |-- confirm-dialog.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\interceptors
+  |-- auth.interceptor.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services
+  |-- auth.service.ts
+  |-- ip-tv-profiles-store.spec.ts
+  |-- ip-tv-profiles-store.ts
+  |-- ip-tv-store.spec.ts
+  |-- ip-tv-store.ts
+  |-- streams.spec.ts
+  |-- streams.ts
+  |-- theme.spec.ts
+  |-- theme.ts
+  |-- utils.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout
+  |-- default-layout.html
+  |-- default-layout.scss
+  |-- default-layout.spec.ts
+  |-- default-layout.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\activate
+  |-- activate.component.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add
+  |-- add.html
+  |-- add.scss
+  |-- add.spec.ts
+  |-- add.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\edit
+  |-- edit.component.html
+  |-- edit.component.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending
+  |-- pending.html
+  |-- pending.scss
+  |-- pending.spec.ts
+  |-- pending.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index
+  |-- index.html
+  |-- index.scss
+  |-- index.spec.ts
+  |-- index.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add
+  |-- add.html
+  |-- add.scss
+  |-- add.spec.ts
+  |-- add.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit
+  |-- edit.component.html
+  |-- edit.component.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index
+  |-- index.html
+  |-- index.scss
+  |-- index.spec.ts
+  |-- index.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add
+  |-- add.html
+  |-- add.scss
+  |-- add.spec.ts
+  |-- add.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index
+  |-- index.html
+  |-- index.scss
+  |-- index.spec.ts
+  |-- index.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch
+  |-- watch.html
+  |-- watch.scss
+  |-- watch.spec.ts
+  |-- watch.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login
+  |-- login.html
+  |-- login.scss
+  |-- login.spec.ts
+  |-- login.ts
+
+[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\streams\watch
+  |-- watch.ts
+
+=== FILE CONTENT ===
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\index.html =====
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>IPTV Manager</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="preconnect" href="https:
+    <link rel="preconnect" href="https:
+    <link
+      href="https:
+      rel="stylesheet"
+    />
+    <link href="https:
+  </head>
+  <body class="mat-typography">
+    <app-root></app-root>
+  </body>
+</html>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\main.server.ts =====
+import 'zone.js';
+import { BootstrapContext, bootstrapApplication } from '@angular/platform-browser';
+import { App } from './app/app';
+import { config } from './app/app.config.server';
+const bootstrap = (context: BootstrapContext) =>
+    bootstrapApplication(App, config, context);
+export default bootstrap;
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\main.ts =====
+import 'zone.js';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
+bootstrapApplication(App, appConfig)
+  .catch(err => console.error(err));
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\server.ts =====
+import {
+  AngularNodeAppEngine,
+  createNodeRequestHandler,
+  isMainModule,
+  writeResponseToNodeResponse,
+} from '@angular/ssr/node';
+import express from 'express';
+import { join } from 'node:path';
+const browserDistFolder = join(import.meta.dirname, '../browser');
+const app = express();
+const angularApp = new AngularNodeAppEngine();
+/**
+ * Example Express Rest API endpoints can be defined here.
+ * Uncomment and define endpoints as necessary.
+ *
+ * Example:
+ * ```ts
+ * app.get('/api/{*splat}', (req, res) => {
+ *   
+ * });
+ * ```
+ */
+/**
+ * Serve static files from /browser
+ */
+app.use(
+  express.static(browserDistFolder, {
+    maxAge: '1y',
+    index: false,
+    redirect: false,
+  }),
+);
+/**
+ * Handle all other requests by rendering the Angular application.
+ */
+app.use((req, res, next) => {
+  angularApp
+    .handle(req)
+    .then((response) =>
+      response ? writeResponseToNodeResponse(response, res) : next(),
+    )
+    .catch(next);
+});
+/**
+ * Start the server if this module is the main entry point, or it is ran via PM2.
+ * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
+ */
+if (isMainModule(import.meta.url) || process.env['pm_id']) {
+  const port = process.env['PORT'] || 4000;
+  app.listen(port, (error) => {
+    if (error) {
+      throw error;
+    }
+    console.log(`Node Express server listening on http:
+  });
+}
+/**
+ * Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.
+ */
+export const reqHandler = createNodeRequestHandler(app);
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\styles.scss =====
+@use '@angular/material' as mat;
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, sans-serif;
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.config.server.ts =====
+import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
+import { provideServerRendering, withRoutes } from '@angular/ssr';
+import { appConfig } from './app.config';
+import { serverRoutes } from './app.routes.server';
+const serverConfig: ApplicationConfig = {
+  providers: [
+    provideServerRendering(withRoutes(serverRoutes))
+  ]
+};
+export const config = mergeApplicationConfig(appConfig, serverConfig);
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.config.ts =====
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { routes } from './app.routes';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([authInterceptor])),
+    provideAnimations()
+  ]
+};
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.html =====
+<style>
+  :host {
+    --bright-blue: oklch(51.01% 0.274 263.83);
+    --electric-violet: oklch(53.18% 0.28 296.97);
+    --french-violet: oklch(47.66% 0.246 305.88);
+    --vivid-pink: oklch(69.02% 0.277 332.77);
+    --hot-red: oklch(61.42% 0.238 15.34);
+    --orange-red: oklch(63.32% 0.24 31.68);
+    --gray-900: oklch(19.37% 0.006 300.98);
+    --gray-700: oklch(36.98% 0.014 302.71);
+    --gray-400: oklch(70.9% 0.015 304.04);
+    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
+      180deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+      90deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+    --pill-accent: var(--bright-blue);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: block;
+    height: 100dvh;
+  }
+  h1 {
+    font-size: 3.125rem;
+    color: var(--gray-900);
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: -0.125rem;
+    margin: 0;
+    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";
+  }
+  p {
+    margin: 0;
+    color: var(--gray-700);
+  }
+  main {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: inherit;
+    position: relative;
+  }
+  .angular-logo {
+    max-width: 9.2rem;
+  }
+  .content {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+  .content h1 {
+    margin-top: 1.75rem;
+  }
+  .content p {
+    margin-top: 1.5rem;
+  }
+  .divider {
+    width: 1px;
+    background: var(--red-to-pink-to-purple-vertical-gradient);
+    margin-inline: 0.5rem;
+  }
+  .pill-group {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    --pill-accent: var(--bright-blue);
+    background: color-mix(in srgb, var(--pill-accent) 5%, transparent);
+    color: var(--pill-accent);
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    border-radius: 2.75rem;
+    border: 0;
+    transition: background 0.3s ease;
+    font-family: var(--inter-font);
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.4rem;
+    letter-spacing: -0.00875rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pill:hover {
+    background: color-mix(in srgb, var(--pill-accent) 15%, transparent);
+  }
+  .pill-group .pill:nth-child(6n + 1) {
+    --pill-accent: var(--bright-blue);
+  }
+  .pill-group .pill:nth-child(6n + 2) {
+    --pill-accent: var(--electric-violet);
+  }
+  .pill-group .pill:nth-child(6n + 3) {
+    --pill-accent: var(--french-violet);
+  }
+  .pill-group .pill:nth-child(6n + 4),
+  .pill-group .pill:nth-child(6n + 5),
+  .pill-group .pill:nth-child(6n + 6) {
+    --pill-accent: var(--hot-red);
+  }
+  .pill-group svg {
+    margin-inline-start: 0.25rem;
+  }
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.73rem;
+    margin-top: 1.5rem;
+  }
+  .social-links path {
+    transition: fill 0.3s ease;
+    fill: var(--gray-400);
+  }
+  .social-links a:hover svg path {
+    fill: var(--gray-900);
+  }
+  @media screen and (max-width: 650px) {
+    .content {
+      flex-direction: column;
+      width: max-content;
+    }
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: var(--red-to-pink-to-purple-horizontal-gradient);
+      margin-block: 1.5rem;
+    }
+  }
+</style>
+<main class="main">
+  <div class="content">
+    <div class="left-side">
+      <svg
+        xmlns="http:
+        viewBox="0 0 982 239"
+        fill="none"
+        class="angular-logo"
+      >
+        <g clip-path="url(
+          <path
+            fill="url(
+            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
+          />
+          <path
+            fill="url(
+            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
+          />
+        </g>
+        <defs>
+          <radialGradient
+            id="c"
+            cx="0"
+            cy="0"
+            r="1"
+            gradientTransform="rotate(118.122 171.182 60.81) scale(205.794)"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="
+            <stop offset=".707" stop-color="
+            <stop offset="1" stop-color="
+          </radialGradient>
+          <linearGradient
+            id="b"
+            x1="0"
+            x2="982"
+            y1="192"
+            y2="192"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="
+            <stop offset="0" stop-color="
+            <stop offset=".526" stop-color="
+            <stop offset="1" stop-color="
+          </linearGradient>
+          <clipPath id="a"><path fill="
+        </defs>
+      </svg>
+      <h1>Hello, {{ title() }}</h1>
+      <p>Congratulations! Your app is running. ðŸŽ‰</p>
+    </div>
+    <div class="divider" role="separator" aria-label="Divider"></div>
+    <div class="right-side">
+      <div class="pill-group">
+        @for (item of [
+          { title: 'Explore the Docs', link: 'https:
+          { title: 'Learn with Tutorials', link: 'https:
+          { title: 'Prompt and best practices for AI', link: 'https:
+          { title: 'CLI Docs', link: 'https:
+          { title: 'Angular Language Service', link: 'https:
+          { title: 'Angular DevTools', link: 'https:
+        ]; track item.title) {
+          <a
+            class="pill"
+            [href]="item.link"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>{{ item.title }}</span>
+            <svg
+              xmlns="http:
+              height="14"
+              viewBox="0 -960 960 960"
+              width="14"
+              fill="currentColor"
+            >
+              <path
+                d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"
+              />
+            </svg>
+          </a>
+        }
+      </div>
+      <div class="social-links">
+        <a
+          href="https:
+          aria-label="Github"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            width="25"
+            height="24"
+            viewBox="0 0 25 24"
+            fill="none"
+            xmlns="http:
+            alt="Github"
+          >
+            <path
+              d="M12.3047 0C5.50634 0 0 5.50942 0 12.3047C0 17.7423 3.52529 22.3535 8.41332 23.9787C9.02856 24.0946 9.25414 23.7142 9.25414 23.3871C9.25414 23.0949 9.24389 22.3207 9.23876 21.2953C5.81601 22.0377 5.09414 19.6444 5.09414 19.6444C4.53427 18.2243 3.72524 17.8449 3.72524 17.8449C2.61064 17.082 3.81137 17.0973 3.81137 17.0973C5.04697 17.1835 5.69604 18.3647 5.69604 18.3647C6.79321 20.2463 8.57636 19.7029 9.27978 19.3881C9.39052 18.5924 9.70736 18.0499 10.0591 17.7423C7.32641 17.4347 4.45429 16.3765 4.45429 11.6618C4.45429 10.3185 4.9311 9.22133 5.72065 8.36C5.58222 8.04931 5.16694 6.79833 5.82831 5.10337C5.82831 5.10337 6.85883 4.77319 9.2121 6.36459C10.1965 6.09082 11.2424 5.95546 12.2883 5.94931C13.3342 5.95546 14.3801 6.09082 15.3644 6.36459C17.7023 4.77319 18.7328 5.10337 18.7328 5.10337C19.3942 6.79833 18.9789 8.04931 18.8559 8.36C19.6403 9.22133 20.1171 10.3185 20.1171 11.6618C20.1171 16.3888 17.2409 17.4296 14.5031 17.7321C14.9338 18.1012 15.3337 18.8559 15.3337 20.0084C15.3337 21.6552 15.3183 22.978 15.3183 23.3779C15.3183 23.7009 15.5336 24.0854 16.1642 23.9623C21.0871 22.3484 24.6094 17.7341 24.6094 12.3047C24.6094 5.50942 19.0999 0 12.3047 0Z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https:
+          aria-label="X"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http:
+            alt="X"
+          >
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https:
+          aria-label="Youtube"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            width="29"
+            height="20"
+            viewBox="0 0 29 20"
+            fill="none"
+            xmlns="http:
+            alt="Youtube"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M27.4896 1.52422C27.9301 1.96749 28.2463 2.51866 28.4068 3.12258C29.0004 5.35161 29.0004 10 29.0004 10C29.0004 10 29.0004 14.6484 28.4068 16.8774C28.2463 17.4813 27.9301 18.0325 27.4896 18.4758C27.0492 18.9191 26.5 19.2389 25.8972 19.4032C23.6778 20 14.8068 20 14.8068 20C14.8068 20 5.93586 20 3.71651 19.4032C3.11363 19.2389 2.56449 18.9191 2.12405 18.4758C1.68361 18.0325 1.36732 17.4813 1.20683 16.8774C0.613281 14.6484 0.613281 10 0.613281 10C0.613281 10 0.613281 5.35161 1.20683 3.12258C1.36732 2.51866 1.68361 1.96749 2.12405 1.52422C2.56449 1.08095 3.11363 0.76113 3.71651 0.596774C5.93586 0 14.8068 0 14.8068 0C14.8068 0 23.6778 0 25.8972 0.596774C26.5 0.76113 27.0492 1.08095 27.4896 1.52422ZM19.3229 10L11.9036 5.77905V14.221L19.3229 10Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+<router-outlet />
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.routes.server.ts =====
+import { RenderMode, ServerRoute } from '@angular/ssr';
+export const serverRoutes: ServerRoute[] = [
+  {
+    path: '**',
+    renderMode: RenderMode.Prerender
+  }
+];
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.routes.ts =====
+import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { DefaultLayout } from './layouts/default-layout/default-layout';
+export const authGuard = () => {
+  const router = inject(Router);
+  return localStorage.getItem('token') ? true : router.createUrlTree(['/login']);
+};
+export const routes: Routes = [
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login').then(m => m.Login)
+  },
+  {
+    path: '',
+    canActivate: [authGuard],
+    component: DefaultLayout,
+    children: [
+      { path: '', redirectTo: 'ip-tv', pathMatch: 'full' },
+      {
+        path: 'ip-tv',
+        loadComponent: () => import('./pages/ip-tv/index/index').then(m => m.Index)
+      },
+      {
+        path: 'ip-tv/add',
+        loadComponent: () => import('./pages/ip-tv/add/add').then(m => m.Add)
+      },
+      {
+        path: 'ip-tv/edit/:id',
+        loadComponent: () => import('./pages/ip-tv/edit/edit.component').then(m => m.IpTvEditComponent)
+      },
+      {
+        path: 'ip-tv/activate/:id',
+        loadComponent: () => import('./pages/ip-tv/activate/activate.component').then(m => m.IpTvActivateComponent)
+      },
+      {
+        path: 'ip-tv/filtered/pending',
+        loadComponent: () => import('./pages/ip-tv/filtered/pending/pending').then(m => m.PendingComponent)
+      },
+      {
+        path: 'ip-tv/profiles',
+        loadComponent: () => import('./pages/ip-tv/profiles/index/index').then(m => m.ProfilesIndexComponent)
+      },
+      {
+        path: 'ip-tv/profiles/add',
+        loadComponent: () => import('./pages/ip-tv/profiles/add/add').then(m => m.ProfilesAddComponent)
+      },
+      {
+        path: 'ip-tv/profiles/edit/:id',
+        loadComponent: () => import('./pages/ip-tv/profiles/edit/edit.component').then(m => m.ProfilesEditComponent)
+      },
+      {
+        path: 'ip-tv/streams',
+        loadComponent: () => import('./pages/ip-tv/streams/index/index').then(m => m.StreamsIndexComponent)
+      },
+      {
+        path: 'ip-tv/streams/add',
+        loadComponent: () => import('./pages/ip-tv/streams/add/add').then(m => m.StreamsAddComponent)
+      },
+      {
+        path: 'ip-tv/streams/watch',
+        loadComponent: () => import('./pages/ip-tv/streams/watch/watch').then(m => m.Watch)
+      }
+    ]
+  }
+];
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.scss =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+  it('should render title', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, iptv-frontend-angular');
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.ts =====
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet],
+  template: '<router-outlet />'
+})
+export class App {}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.html =====
+<h2 mat-dialog-title>{{ data.confirmationMsg }}</h2>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="warn" (click)="onConfirm()">Confirm</button>
+</mat-dialog-actions>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.scss =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ConfirmDialog } from './confirm-dialog';
+describe('ConfirmDialog', () => {
+  let component: ConfirmDialog;
+  let fixture: ComponentFixture<ConfirmDialog>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ConfirmDialog],
+    }).compileComponents();
+    fixture = TestBed.createComponent(ConfirmDialog);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.ts =====
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+@Component({
+  selector: 'app-confirm-dialog',
+  standalone: true,
+  imports: [MatDialogModule, MatButtonModule],
+  templateUrl: './confirm-dialog.html'
+})
+export class ConfirmDialog {
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: { confirmationMsg: string },
+    private dialogRef: MatDialogRef<ConfirmDialog>
+  ) {}
+  onConfirm() {
+    this.dialogRef.close(true);
+  }
+  onCancel() {
+    this.dialogRef.close(false);
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\interceptors\auth.interceptor.ts =====
+import { HttpInterceptorFn } from '@angular/common/http';
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    req = req.clone({
+      setHeaders: { Authorization: `Bearer ${token}` }
+    });
+  }
+  return next(req);
+};
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\auth.service.ts =====
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { tap } from 'rxjs';
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  constructor(private http: HttpClient, private router: Router) {}
+  login(email: string, password: string) {
+    return this.http.post<any>('/api/auth/login', { email, password }).pipe(
+      tap(res => {
+        localStorage.setItem('token', res.token);
+        localStorage.setItem('user', JSON.stringify(res.user));
+      })
+    );
+  }
+  logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    this.router.navigate(['/login']);
+  }
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\ip-tv-profiles-store.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { IpTvProfilesStore } from './ip-tv-profiles-store';
+describe('IpTvProfilesStore', () => {
+  let service: IpTvProfilesStore;
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(IpTvProfilesStore);
+  });
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\ip-tv-profiles-store.ts =====
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, tap } from 'rxjs';
+export interface Profile {
+  id: number;
+  title: string;
+  profile_type: string;
+  days: number;
+  price_usd: number;
+}
+@Injectable({ providedIn: 'root' })
+export class IpTvProfilesStore {
+  private profilesSubject = new BehaviorSubject<Profile[]>([]);
+  profiles$ = this.profilesSubject.asObservable();
+  private totalProfilesSubject = new BehaviorSubject<number>(0);
+  totalProfiles$ = this.totalProfilesSubject.asObservable();
+  constructor(private http: HttpClient) {}
+  fetchProfiles(params: any = {}) {
+    return this.http.post<any>('/api/tv_profiles/index', params).pipe(
+      tap(res => {
+        this.profilesSubject.next(res.data);
+        this.totalProfilesSubject.next(res.total);
+      })
+    );
+  }
+  getProfilesForActivation() {
+    return this.http.get<any>('/api/tvs/get_profiles').pipe(
+      tap(res => {
+        this.profilesSubject.next(res.profiles);
+        this.totalProfilesSubject.next(res.profiles.length);
+      })
+    );
+  }
+  storeProfile(data: any) {
+    return this.http.post('/api/tv_profiles/create', data);
+  }
+  updateProfile(data: any) {
+    return this.http.post('/api/tv_profiles/update', data);
+  }
+  fetchProfileByID(id: number) {
+    return this.http.get(`/api/tv_profiles/get/${id}`);
+  }
+  deleteProfile(id: number) {
+    return this.http.post('/api/tv_profiles/delete', { id });
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\ip-tv-store.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { IpTvStore } from './ip-tv-store';
+describe('IpTvStore', () => {
+  let service: IpTvStore;
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(IpTvStore);
+  });
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\ip-tv-store.ts =====
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, tap } from 'rxjs';
+export interface Customer {
+  id: number;
+  first_name: string;
+  last_name: string;
+  username: string;
+  password?: string;
+  phone_number?: string;
+  profile_id?: number;
+  mac_address?: string;
+  device_number?: string;
+  status?: number;
+  activate_status_exp?: string;
+  expired_date?: string;
+  activated_by?: any;
+}
+@Injectable({ providedIn: 'root' })
+export class IpTvStore {
+  private customersSubject = new BehaviorSubject<Customer[]>([]);
+  customers$ = this.customersSubject.asObservable();
+  private totalCustomersSubject = new BehaviorSubject<number>(0);
+  totalCustomers$ = this.totalCustomersSubject.asObservable();
+  private pendingCustomersSubject = new BehaviorSubject<Customer[]>([]);
+  pendingCustomers$ = this.pendingCustomersSubject.asObservable();
+  private totalPendingCustomersSubject = new BehaviorSubject<number>(0);
+  totalPendingCustomers$ = this.totalPendingCustomersSubject.asObservable();
+  isActivationAPICalling = false;
+  constructor(private http: HttpClient) {}
+  fetchCustomers(params: any = {}) {
+    return this.http.post<any>('/api/tvs/index', params).pipe(
+      tap(res => {
+        this.customersSubject.next(res.data);
+        this.totalCustomersSubject.next(res.total);
+      })
+    );
+  }
+  fetchPendingCustomers(params: any = {}) {
+    return this.http.post<any>('/api/tvs/pending', params).pipe(
+      tap(res => {
+        this.pendingCustomersSubject.next(res.data);
+        this.totalPendingCustomersSubject.next(res.total);
+      })
+    );
+  }
+  deleteCustomer(id: number) {
+    return this.http.post('/api/tvs/delete', { id });
+  }
+  createCustomer(data: any) {
+    return this.http.post('/api/tvs/create', data);
+  }
+  fetchCustomerById(id: number) {
+    return this.http.get(`/api/tvs/get/${id}`);
+  }
+  updateCustomer(data: any) {
+    return this.http.post('/api/tvs/update', data);
+  }
+  activateCustomer(payload: any) {
+    this.isActivationAPICalling = true;
+    return this.http.post('/api/tvs/activate', payload).pipe(
+      tap(() => (this.isActivationAPICalling = false))
+    );
+  }
+  updateCustomerStatus(payload: any) {
+    return this.http.post('/api/tvs/activate_or_cancel', payload);
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\streams.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { Streams } from './streams';
+describe('Streams', () => {
+  let service: Streams;
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(Streams);
+  });
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\streams.ts =====
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, tap } from 'rxjs';
+@Injectable({ providedIn: 'root' })
+export class StreamsStore {
+  private streamsSubject = new BehaviorSubject<any[]>([]);
+  streams$ = this.streamsSubject.asObservable();
+  private loadingSubject = new BehaviorSubject<boolean>(false);
+  loading$ = this.loadingSubject.asObservable();
+  private paginationSubject = new BehaviorSubject<any>({
+    total: 0,
+    lastPage: 1,
+    perPage: 10,
+    currentPage: 1
+  });
+  pagination$ = this.paginationSubject.asObservable();
+  constructor(private http: HttpClient) {}
+  fetchStreams(params: any = {}) {
+    this.loadingSubject.next(true);
+    return this.http.get<any>('/api/streams', { params }).pipe(
+      tap({
+        next: res => {
+          this.streamsSubject.next(res.data);
+          this.paginationSubject.next({
+            total: res.total,
+            lastPage: res.last_page,
+            perPage: res.per_page,
+            currentPage: res.current_page || 1
+          });
+          this.loadingSubject.next(false);
+        },
+        error: () => this.loadingSubject.next(false)
+      })
+    );
+  }
+  createStream(form: any) {
+    return this.http.post('/api/streams', form).pipe(
+      tap(() => this.fetchStreams().subscribe())
+    );
+  }
+  deleteStream(id: number) {
+    return this.http.delete(`/api/streams/${id}`).pipe(
+      tap(() => this.fetchStreams().subscribe())
+    );
+  }
+  startStream(id: number) {
+    return this.http.post(`/api/streams/${id}/start`, {});
+  }
+  stopStream(id: number) {
+    return this.http.post(`/api/streams/${id}/stop`, {});
+  }
+  restartStream(id: number) {
+    return this.http.post(`/api/streams/${id}/restart`, {});
+  }
+  updateStreamInList(updated: any) {
+    const streams = this.streamsSubject.value;
+    const idx = streams.findIndex(s => s.id === updated.id);
+    if (idx !== -1) {
+      streams[idx] = { ...streams[idx], ...updated };
+      this.streamsSubject.next([...streams]);
+    }
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\theme.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { Theme } from './theme';
+describe('Theme', () => {
+  let service: Theme;
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(Theme);
+  });
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\theme.ts =====
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+@Injectable({ providedIn: 'root' })
+export class ThemeService {
+  private themeSubject = new BehaviorSubject<string>(
+    localStorage.getItem('theme') || 'light'
+  );
+  theme$ = this.themeSubject.asObservable();
+  set theme(value: string) {
+    this.themeSubject.next(value);
+    localStorage.setItem('theme', value);
+  }
+  get theme(): string {
+    return this.themeSubject.value;
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\utils.ts =====
+export function debounce<T extends (...args: any[]) => void>(fn: T, delay: number) {
+  let timer: any;
+  return (...args: Parameters<T>) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.html =====
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/ip-tv" routerLinkActive="active-link">
+        IPTV Customers
+      </a>
+      <a mat-list-item routerLink="/ip-tv/filtered/pending">
+        Pending Customers
+      </a>
+      <a mat-list-item routerLink="/ip-tv/profiles">
+        Profiles
+      </a>
+      <a mat-list-item routerLink="/ip-tv/streams">
+        Streams
+      </a>
+    </mat-nav-list>
+    <div class="logout-container">
+      <button mat-button color="warn" (click)="logout()">Logout</button>
+    </div>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <mat-toolbar-row>IPTV Manager</mat-toolbar-row>
+    </mat-toolbar>
+    <div class="content">
+      <router-outlet />
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.scss =====
+.layout-container {
+  height: 100vh;
+}
+.sidenav {
+  width: 250px;
+}
+.logout-container {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+}
+.content {
+  padding: 16px;
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { DefaultLayout } from './default-layout';
+describe('DefaultLayout', () => {
+  let component: DefaultLayout;
+  let fixture: ComponentFixture<DefaultLayout>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DefaultLayout],
+    }).compileComponents();
+    fixture = TestBed.createComponent(DefaultLayout);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.ts =====
+import { Component } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatListModule } from '@angular/material/list';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '../../core/services/auth.service';
+@Component({
+  selector: 'app-default-layout',
+  standalone: true,
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    MatSidenavModule,
+    MatToolbarModule,
+    MatListModule,
+    MatButtonModule,
+    MatIconModule
+  ],
+  templateUrl: './default-layout.html',
+  styleUrl: './default-layout.scss'
+})
+export class DefaultLayout {
+  constructor(private authService: AuthService) {}
+  logout() {
+    this.authService.logout();
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\activate\activate.component.ts =====
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+@Component({
+  selector: 'app-ip-tv-activate',
+  standalone: true,
+  template: `<p>Activate customer {{ id }}</p>`
+})
+export class IpTvActivateComponent implements OnInit {
+  id!: string;
+  constructor(private route: ActivatedRoute) {}
+  ngOnInit() {
+    this.id = this.route.snapshot.paramMap.get('id')!;
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add\add.html =====
+<p>add works!</p>
+<mat-card>
+  <mat-card-title class="page-title">
+    <h2>Add IPTV customer</h2>
+  </mat-card-title>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="first_name" />
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="last_name" />
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>User name</mat-label>
+          <input matInput formControlName="username" />
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput formControlName="phone_number" (blur)="onPhoneBlur()" />
+          <mat-icon matPrefix>phone</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="text" />
+          <mat-icon matPrefix>password</mat-icon>
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Profile</mat-label>
+          <mat-select formControlName="profile_id">
+            <mat-option *ngFor="let p of profiles" [value]="p.id">{{ p.title }}</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>assignment_ind</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>MAC address</mat-label>
+          <input matInput formControlName="mac_address" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Device number</mat-label>
+          <input matInput formControlName="device_number" />
+        </mat-form-field>
+      </div>
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit">Add new customer</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add\add.scss =====
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.form-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add\add.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Add } from './add';
+describe('Add', () => {
+  let component: Add;
+  let fixture: ComponentFixture<Add>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Add],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Add);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add\add.ts =====
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
+import { IpTvStore } from '../../../core/services/ip-tv-store';
+import { IpTvProfilesStore } from '../../../core/services/ip-tv-profiles-store';
+@Component({
+  selector: 'app-add',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule
+  ],
+  templateUrl: './add.html'
+})
+export class Add implements OnInit {
+  form!: FormGroup;
+  profiles: any[] = [];
+  successSnackBar = false;
+  errorSnackBar = false;
+  errorMessage = '';
+  generalSettings: any = JSON.parse(localStorage.getItem('generalSettings') || '{}');
+  iptv_password_length = this.generalSettings?.iptv_password_length ?? 8;
+  iptv_password_type = this.generalSettings?.iptv_password_type ?? 'manual';
+  isPasswordDisabled = this.iptv_password_type === 'auto';
+  constructor(
+    private fb: FormBuilder,
+    private ipTvStore: IpTvStore,
+    private profilesStore: IpTvProfilesStore,
+    private router: Router,
+    private snackBar: MatSnackBar
+  ) {}
+  ngOnInit() {
+    this.form = this.fb.group({
+      first_name: ['', Validators.required],
+      last_name: ['', Validators.required],
+      username: [{ value: '', disabled: true }, Validators.required],
+      password: [{ value: '', disabled: this.isPasswordDisabled }, Validators.required],
+      phone_number: ['', [Validators.required, Validators.pattern('^[1-9]\\d{6,13}$')]],
+      profile_id: [null, Validators.required],
+      mac_address: [''],
+      device_number: ['']
+    });
+    if (this.iptv_password_type === 'auto') {
+      this.form.patchValue({ password: this.generatePassword() });
+    }
+    this.profilesStore.fetchProfiles().subscribe(() => {
+      this.profilesStore.profiles$.subscribe(data => (this.profiles = data));
+    });
+  }
+  generatePassword() {
+    const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    for (let i = 0; i < this.iptv_password_length; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+  }
+  onPhoneBlur() {
+    const phone = this.form.get('phone_number')?.value;
+    if (phone && phone.length > 4) {
+      let currentTimeStamp = Math.floor(Date.now() / 1000).toString();
+      currentTimeStamp = currentTimeStamp.slice(5);
+      const last4Digits = phone.slice(-4);
+      this.form.patchValue({ username: `${last4Digits}${currentTimeStamp}samtv` });
+    } else {
+      this.errorMessage = 'Phone number must be at least 5 digits';
+      this.errorSnackBar = true;
+    }
+  }
+  onSubmit() {
+    if (this.form.invalid) return;
+    const payload = this.form.getRawValue();
+    this.ipTvStore.createCustomer(payload).subscribe({
+      next: () => {
+        this.successSnackBar = true;
+        this.snackBar.open('Customer Added Successfully', 'Close', { duration: 2000 });
+        setTimeout(() => this.router.navigate(['/ip-tv']), 2000);
+      },
+      error: (err) => {
+        this.errorMessage = err.error?.message || 'Something bad happened';
+        this.errorSnackBar = true;
+      }
+    });
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\edit\edit.component.html =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\edit\edit.component.ts =====
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+@Component({
+  selector: 'app-ip-tv-edit',
+  standalone: true,
+  template: `<p>Edit customer {{ id }}</p>`
+})
+export class IpTvEditComponent implements OnInit {
+  id!: string;
+  constructor(private route: ActivatedRoute) {}
+  ngOnInit() {
+    this.id = this.route.snapshot.paramMap.get('id')!;
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.html =====
+<mat-card>
+  <mat-card-title class="page-title">
+    <div class="d-flex justify-space-between px-2">
+      <h2>IPTV customers</h2>
+      <button mat-raised-button color="primary" routerLink="/ip-tv/add">Add Customer</button>
+    </div>
+  </mat-card-title>
+  <mat-card-content>
+    <div class="filters-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Show</mat-label>
+        <mat-select [(ngModel)]="filters.page_size" (selectionChange)="onFilterChange()">
+          <mat-option *ngFor="let size of [10,20,30,50,100]" [value]="size">{{ size }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search...</mat-label>
+        <input matInput [(ngModel)]="filters.q" (input)="onFilterChange()">
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+    </div>
+    <table class="customer-table">
+      <thead>
+        <tr>
+          <th>Full name</th>
+          <th>User name</th>
+          <th>Activator name</th>
+          <th>Branch</th>
+          <th>Profile</th>
+          <th>Expiration Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of customers">
+          <td>{{ user.first_name }} {{ user.last_name }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ getActivatorName(user) }}</td>
+          <td>{{ user.activated_by?.branch?.name || 'Unknown' }}</td>
+          <td>{{ getProfileName(user.profile_id) }}</td>
+          <td>{{ user.expired_date }}</td>
+          <td>
+            <mat-chip [color]="getStatusColor(user.activate_status_exp)" selected>
+              {{ user.activate_status_exp }}
+            </mat-chip>
+          </td>
+          <td>
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu 
+              <a mat-menu-item [routerLink]="['/ip-tv/activate', user.id]">
+                <mat-icon>receipt</mat-icon> Activate customer
+              </a>
+              <a mat-menu-item [routerLink]="['/ip-tv/edit', user.id]">
+                <mat-icon>edit</mat-icon> Edit
+              </a>
+              <button mat-menu-item (click)="openDeleteDialog(user.id)">
+                <mat-icon>delete</mat-icon> Delete
+              </button>
+            </mat-menu>
+          </td>
+        </tr>
+        <tr *ngIf="!customers.length">
+          <td colspan="8" class="text-center">No data available</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pagination-row">
+      <span>
+        Showing {{ totalCustomers ? (filters.page - 1) * filters.page_size + 1 : 0 }}
+        to {{ Math.min(filters.page * filters.page_size, totalCustomers) }} of {{ totalCustomers }} entries
+      </span>
+      <nav>
+        <button mat-icon-button (click)="onPageChange(filters.page - 1)" [disabled]="filters.page <= 1">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span>{{ filters.page }} / {{ totalPages }}</span>
+        <button mat-icon-button (click)="onPageChange(filters.page + 1)" [disabled]="filters.page >= totalPages">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </nav>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.scss =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Pending } from './pending';
+describe('Pending', () => {
+  let component: Pending;
+  let fixture: ComponentFixture<Pending>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Pending],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Pending);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.ts =====
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { MatTableModule } from '@angular/material/table';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { IpTvStore, Customer } from '../../../../core/services/ip-tv-store';
+import { IpTvProfilesStore } from '../../../../core/services/ip-tv-profiles-store';
+import { ConfirmDialog } from '../../../../core/components/confirm-dialog/confirm-dialog';
+import { debounce } from '../../../../core/services/utils';
+import { Subscription } from 'rxjs';
+@Component({
+  selector: 'app-pending',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatCardModule,
+    MatTableModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule,
+    MatChipsModule
+  ],
+  template: `
+    <mat-card>
+      <mat-card-title class="page-title">
+        <div class="header">
+          <h2>Pending IPTV customers</h2>
+        </div>
+      </mat-card-title>
+      <mat-card-content>
+        <div class="filters">
+          <mat-form-field appearance="outline">
+            <mat-label>Show</mat-label>
+            <mat-select [(ngModel)]="filters.page_size" (selectionChange)="onFilterChange()">
+              <mat-option *ngFor="let size of [10,20,30,50]" [value]="size">{{ size }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Search...</mat-label>
+            <input matInput [(ngModel)]="filters.q" (input)="onFilterChange()">
+            <mat-icon matPrefix>search</mat-icon>
+          </mat-form-field>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Full name</th>
+              <th>User name</th>
+              <th>Password</th>
+              <th>Profile</th>
+              <th>Expiration Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of pendingCustomers">
+              <td>{{ user.first_name }} {{ user.last_name }}</td>
+              <td>{{ user.username }}</td>
+              <td>{{ user.password }}</td>
+              <td>{{ getProfileName(user.profile_id) }}</td>
+              <td>{{ user.expired_date }}</td>
+              <td>
+                <mat-chip [color]="getStatusColor(user.status)" selected>{{ user.activate_status_exp }}</mat-chip>
+              </td>
+              <td>
+                <button mat-icon-button (click)="openStatusDialog(user.id)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="!pendingCustomers.length">
+              <td colspan="7" class="text-center">No data available</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span>
+            Showing {{ totalPendingCustomers ? (filters.page - 1) * filters.page_size + 1 : 0 }}
+            to {{ Math.min(filters.page * filters.page_size, totalPendingCustomers) }} of {{ totalPendingCustomers }} entries
+          </span>
+          <nav>
+            <button mat-icon-button (click)="onPageChange(filters.page - 1)" [disabled]="filters.page <= 1">
+              <mat-icon>chevron_left</mat-icon>
+            </button>
+            <span>{{ filters.page }} / {{ totalPages }}</span>
+            <button mat-icon-button (click)="onPageChange(filters.page + 1)" [disabled]="filters.page >= totalPages">
+              <mat-icon>chevron_right</mat-icon>
+            </button>
+          </nav>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  `,
+  styles: [
+    `.page-title { padding: 16px; }
+     .header { display: flex; justify-content: space-between; align-items: center; }
+     .filters { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+     .search-field { width: 250px; }
+     table { width: 100%; border-collapse: collapse; }
+     th, td { padding: 8px; text-align: left; border-bottom: 1px solid 
+     .text-center { text-align: center; }
+     .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }`
+  ]
+})
+export class PendingComponent implements OnInit, OnDestroy {
+  Math = Math;
+  pendingCustomers: Customer[] = [];
+  totalPendingCustomers = 0;
+  profiles: any[] = [];
+  filters = { q: '', page: 1, page_size: 10 };
+  totalPages = 0;
+  private subs: Subscription[] = [];
+  private debouncedFetch = debounce(() => this.fetchPendingCustomers(), 500);
+  constructor(
+    private ipTvStore: IpTvStore,
+    private profilesStore: IpTvProfilesStore,
+    private dialog: MatDialog,
+    private snackBar: MatSnackBar
+  ) {}
+  ngOnInit() {
+    this.subs.push(
+      this.ipTvStore.pendingCustomers$.subscribe(data => (this.pendingCustomers = data)),
+      this.ipTvStore.totalPendingCustomers$.subscribe(total => {
+        this.totalPendingCustomers = total;
+        this.totalPages = Math.ceil(total / this.filters.page_size);
+      }),
+      this.profilesStore.profiles$.subscribe(data => (this.profiles = data))
+    );
+    this.profilesStore.fetchProfiles().subscribe(() => this.fetchPendingCustomers());
+  }
+  ngOnDestroy() { this.subs.forEach(s => s.unsubscribe()); }
+  onFilterChange() { this.filters.page = 1; this.debouncedFetch(); }
+  onPageChange(page: number) { this.filters.page = page; this.fetchPendingCustomers(); }
+  fetchPendingCustomers() {
+    this.ipTvStore.fetchPendingCustomers(this.filters).subscribe();
+  }
+  openStatusDialog(id: number) {
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      data: { confirmationMsg: 'Update customer status?' }
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        const payload = { id, status: 'active' }; 
+        this.ipTvStore.updateCustomerStatus(payload).subscribe({
+          next: () => {
+            this.snackBar.open('Customer Updated Successfully', 'Close', { duration: 2000 });
+            this.fetchPendingCustomers();
+          },
+          error: (err: any) => {
+            this.snackBar.open(err.error?.message || 'Something bad happened', 'Close', { duration: 3000 });
+          }
+        });
+      }
+    });
+  }
+  getProfileName(profileId?: number) {
+    const profile = this.profiles.find(p => p.id === profileId);
+    return profile ? profile.title : 'Not Found!';
+  }
+  getStatusColor(status?: number) {
+    return status === 1 ? 'primary' : 'warn';
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index\index.html =====
+<mat-card>
+  <mat-card-title class="page-title">
+    <div class="d-flex justify-space-between px-2">
+      <h2>IPTV customers</h2>
+      <button mat-raised-button color="primary" routerLink="/ip-tv/add">Add Customer</button>
+    </div>
+  </mat-card-title>
+  <mat-card-content>
+    <div class="filters-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Show</mat-label>
+        <mat-select [(ngModel)]="filters.page_size" (selectionChange)="onFilterChange()">
+          <mat-option *ngFor="let size of [10,20,30,50,100]" [value]="size">{{ size }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search...</mat-label>
+        <input matInput [(ngModel)]="filters.q" (input)="onFilterChange()">
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+    </div>
+    <table class="customer-table">
+      <thead>
+        <tr>
+          <th>Full name</th>
+          <th>User name</th>
+          <th>Activator name</th>
+          <th>Branch</th>
+          <th>Profile</th>
+          <th>Expiration Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of customers">
+          <td>{{ user.first_name }} {{ user.last_name }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ getActivatorName(user) }}</td>
+          <td>{{ user.activated_by?.branch?.name || 'Unknown' }}</td>
+          <td>{{ getProfileName(user.profile_id) }}</td>
+          <td>{{ user.expired_date }}</td>
+          <td>
+            <mat-chip [color]="getStatusColor(user.activate_status_exp)" selected>
+              {{ user.activate_status_exp }}
+            </mat-chip>
+          </td>
+          <td>
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu 
+              <a mat-menu-item [routerLink]="['/ip-tv/activate', user.id]">
+                <mat-icon>receipt</mat-icon> Activate customer
+              </a>
+              <a mat-menu-item [routerLink]="['/ip-tv/edit', user.id]">
+                <mat-icon>edit</mat-icon> Edit
+              </a>
+              <button mat-menu-item (click)="openDeleteDialog(user.id)">
+                <mat-icon>delete</mat-icon> Delete
+              </button>
+            </mat-menu>
+          </td>
+        </tr>
+        <tr *ngIf="!customers.length">
+          <td colspan="8" class="text-center">No data available</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pagination-row">
+      <span>
+        Showing {{ totalCustomers ? (filters.page - 1) * filters.page_size + 1 : 0 }}
+        to {{ Math.min(filters.page * filters.page_size, totalCustomers) }} of {{ totalCustomers }} entries
+      </span>
+      <nav>
+        <button mat-icon-button (click)="onPageChange(filters.page - 1)" [disabled]="filters.page <= 1">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span>{{ filters.page }} / {{ totalPages }}</span>
+        <button mat-icon-button (click)="onPageChange(filters.page + 1)" [disabled]="filters.page >= totalPages">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </nav>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index\index.scss =====
+.page-title { padding: 16px; }
+.filters-row { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+.search-field { width: 250px; }
+.customer-table { width: 100%; border-collapse: collapse; }
+.customer-table th, .customer-table td { padding: 8px; text-align: left; border-bottom: 1px solid 
+.text-center { text-align: center; }
+.pagination-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index\index.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Index } from './index';
+describe('Index', () => {
+  let component: Index;
+  let fixture: ComponentFixture<Index>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Index],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Index);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index\index.ts =====
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatTableModule } from '@angular/material/table';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatChipsModule } from '@angular/material/chips';
+import { RouterLink } from '@angular/router';
+import { IpTvStore, Customer } from '../../../core/services/ip-tv-store';
+import { IpTvProfilesStore } from '../../../core/services/ip-tv-profiles-store';
+import { ConfirmDialog } from '../../../core/components/confirm-dialog/confirm-dialog';
+import { debounce } from '../../../core/services/utils';
+import { Subscription } from 'rxjs';
+@Component({
+  selector: 'app-ip-tv-index',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatTableModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatChipsModule,
+    RouterLink
+  ],
+  templateUrl: './index.html'
+})
+export class Index implements OnInit, OnDestroy {
+  Math = Math;
+  customers: Customer[] = [];
+  totalCustomers = 0;
+  profiles: any[] = [];
+  filters = {
+    q: '',
+    page: 1,
+    page_size: 10
+  };
+  totalPages = 0;
+  private subs: Subscription[] = [];
+  deleteDialogOpen = false;
+  tempCustomerId: number | null = null;
+  private debouncedFetch = debounce(() => this.fetchCustomers(), 500);
+  constructor(
+    private ipTvStore: IpTvStore,
+    private profilesStore: IpTvProfilesStore,
+    private dialog: MatDialog,
+    private snackBar: MatSnackBar
+  ) {}
+  ngOnInit() {
+    this.subs.push(
+      this.ipTvStore.customers$.subscribe(data => (this.customers = data)),
+      this.ipTvStore.totalCustomers$.subscribe(total => {
+        this.totalCustomers = total;
+        this.totalPages = Math.ceil(total / this.filters.page_size);
+      }),
+      this.profilesStore.profiles$.subscribe(data => (this.profiles = data))
+    );
+    this.profilesStore.fetchProfiles().subscribe(() => {
+      this.fetchCustomers();
+    });
+  }
+  ngOnDestroy() {
+    this.subs.forEach(s => s.unsubscribe());
+  }
+  onFilterChange() {
+    this.filters.page = 1;
+    this.debouncedFetch();
+  }
+  onPageChange(page: number) {
+    this.filters.page = page;
+    this.fetchCustomers();
+  }
+  fetchCustomers() {
+    this.ipTvStore.fetchCustomers(this.filters).subscribe();
+  }
+  openDeleteDialog(id: number) {
+    this.tempCustomerId = id;
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      data: { confirmationMsg: 'Are you sure you want to delete this customer?' }
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && this.tempCustomerId) {
+        this.ipTvStore.deleteCustomer(this.tempCustomerId).subscribe(() => {
+          this.snackBar.open('Customer deleted successfully', 'Close', { duration: 3000 });
+          this.fetchCustomers();
+        });
+      }
+      this.tempCustomerId = null;
+    });
+  }
+  getProfileName(profileId?: number) {
+    const profile = this.profiles.find(p => p.id === profileId);
+    return profile ? profile.title : 'Not Found!';
+  }
+  getActivatorName(user: Customer) {
+    if (user.activated_by) {
+      return `${user.activated_by.name} ${user.activated_by.last_name}`;
+    }
+    return 'Unknown';
+  }
+  getStatusColor(status?: string) {
+    switch (status) {
+      case 'active': return 'primary';
+      case 'cancel': return 'warn';
+      case 'expired': return 'accent';
+      case 'pending': return 'warn';
+      default: return '';
+    }
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.html =====
+<p>add works!</p>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.scss =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Add } from './add';
+describe('Add', () => {
+  let component: Add;
+  let fixture: ComponentFixture<Add>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Add],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Add);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.ts =====
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
+import { IpTvProfilesStore } from '../../../../core/services/ip-tv-profiles-store';
+@Component({
+  selector: 'app-profiles-add',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule
+  ],
+  template: `
+    <mat-card>
+      <mat-card-title class="page-title"><h2>Add IPTV profile</h2></mat-card-title>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Profile title</mat-label>
+              <input matInput formControlName="title">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Profile type</mat-label>
+              <input matInput formControlName="profile_type">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Profile duration in days</mat-label>
+              <input matInput formControlName="days" type="number">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Profile price in dollar</mat-label>
+              <input matInput formControlName="price_usd" type="number">
+            </mat-form-field>
+          </div>
+          <div class="actions">
+            <button mat-raised-button color="primary" type="submit">Add new profile</button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  `,
+  styles: [
+    `.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+     .actions { display: flex; justify-content: flex-end; margin-top: 16px; }`
+  ]
+})
+export class ProfilesAddComponent implements OnInit {
+  form!: FormGroup;
+  constructor(
+    private fb: FormBuilder,
+    private profilesStore: IpTvProfilesStore,
+    private router: Router,
+    private snackBar: MatSnackBar
+  ) {}
+  ngOnInit() {
+    this.form = this.fb.group({
+      title: ['', Validators.required],
+      profile_type: ['', Validators.required],
+      days: ['', [Validators.required, Validators.pattern('^[0-9]+$')]],
+      price_usd: ['', Validators.required]
+    });
+  }
+  onSubmit() {
+    if (this.form.invalid) return;
+    this.profilesStore.storeProfile(this.form.value).subscribe({
+      next: () => {
+        this.snackBar.open('Profile Added Successfully', 'Close', { duration: 2000 });
+        setTimeout(() => this.router.navigate(['/ip-tv/profiles']), 1500);
+      },
+      error: (err: any) => {
+        this.snackBar.open(err.error?.message || 'Something bad happened', 'Close', { duration: 3000 });
+      }
+    });
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit\edit.component.html =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit\edit.component.ts =====
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+@Component({
+  selector: 'app-profiles-edit',
+  standalone: true,
+  template: `<p>Edit profile {{ id }}</p>`
+})
+export class ProfilesEditComponent implements OnInit {
+  id!: string;
+  constructor(private route: ActivatedRoute) {}
+  ngOnInit() {
+    this.id = this.route.snapshot.paramMap.get('id')!;
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.html =====
+<p>index works!</p>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.scss =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Index } from './index';
+describe('Index', () => {
+  let component: Index;
+  let fixture: ComponentFixture<Index>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Index],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Index);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.ts =====
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { MatTableModule } from '@angular/material/table';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { RouterLink } from '@angular/router';
+import { IpTvProfilesStore, Profile } from '../../../../core/services/ip-tv-profiles-store';
+import { ConfirmDialog } from '../../../../core/components/confirm-dialog/confirm-dialog';
+import { debounce } from '../../../../core/services/utils';
+import { Subscription } from 'rxjs';
+@Component({
+  selector: 'app-profiles-index',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatCardModule,
+    MatTableModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    RouterLink
+  ],
+  template: `
+    <mat-card>
+      <mat-card-title class="page-title">
+        <div class="header">
+          <h2>IPTV profiles</h2>
+          <button mat-raised-button color="primary" routerLink="/ip-tv/profiles/add">Add Profile</button>
+        </div>
+      </mat-card-title>
+      <mat-card-content>
+        <div class="filters">
+          <mat-form-field appearance="outline">
+            <mat-label>Show</mat-label>
+            <mat-select [(ngModel)]="filters.page_size" (selectionChange)="onFilterChange()">
+              <mat-option *ngFor="let size of [10,20,30,50]" [value]="size">{{ size }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Search...</mat-label>
+            <input matInput [(ngModel)]="filters.q" (input)="onFilterChange()">
+            <mat-icon matPrefix>search</mat-icon>
+          </mat-form-field>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Profile title</th>
+              <th>Profile type</th>
+              <th>Days</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let profile of profiles">
+              <td>{{ profile.title }}</td>
+              <td>{{ profile.profile_type }}</td>
+              <td>{{ profile.days }}</td>
+              <td>{{ profile.price_usd }}</td>
+              <td>
+                <button mat-icon-button [matMenuTriggerFor]="menu">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu 
+                  <a mat-menu-item [routerLink]="['/ip-tv/profiles/edit', profile.id]">
+                    <mat-icon>edit</mat-icon> Edit
+                  </a>
+                  <button mat-menu-item (click)="openDeleteDialog(profile.id)">
+                    <mat-icon>delete</mat-icon> Delete
+                  </button>
+                </mat-menu>
+              </td>
+            </tr>
+            <tr *ngIf="!profiles.length">
+              <td colspan="5" class="text-center">No data available</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span>
+            Showing {{ getStartIndex() }} to {{ getEndIndex() }} of {{ totalProfiles }} entries
+          </span>
+          <nav>
+            <button mat-icon-button (click)="onPageChange(filters.page - 1)" [disabled]="filters.page <= 1">
+              <mat-icon>chevron_left</mat-icon>
+            </button>
+            <span>{{ filters.page }} / {{ totalPages }}</span>
+            <button mat-icon-button (click)="onPageChange(filters.page + 1)" [disabled]="filters.page >= totalPages">
+              <mat-icon>chevron_right</mat-icon>
+            </button>
+          </nav>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  `,
+  styles: [
+    `.page-title { padding: 16px; }
+     .header { display: flex; justify-content: space-between; align-items: center; }
+     .filters { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+     .search-field { width: 250px; }
+     table { width: 100%; border-collapse: collapse; }
+     th, td { padding: 8px; text-align: left; border-bottom: 1px solid 
+     .text-center { text-align: center; }
+     .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }`
+  ]
+})
+export class ProfilesIndexComponent implements OnInit, OnDestroy {
+  profiles: Profile[] = [];
+  totalProfiles = 0;
+  filters = { q: '', page: 1, page_size: 10 };
+  totalPages = 0;
+  private subs: Subscription[] = [];
+  private debouncedFetch = debounce(() => this.fetchProfiles(), 500);
+  constructor(
+    private profilesStore: IpTvProfilesStore,
+    private dialog: MatDialog,
+    private snackBar: MatSnackBar
+  ) {}
+  ngOnInit() {
+    this.subs.push(
+      this.profilesStore.profiles$.subscribe((data: Profile[]) => (this.profiles = data)),
+      this.profilesStore.totalProfiles$.subscribe((total: number) => {
+        this.totalProfiles = total;
+        this.totalPages = Math.ceil(total / this.filters.page_size);
+      })
+    );
+    this.fetchProfiles();
+  }
+  ngOnDestroy() { this.subs.forEach(s => s.unsubscribe()); }
+  onFilterChange() { this.filters.page = 1; this.debouncedFetch(); }
+  onPageChange(page: number) { this.filters.page = page; this.fetchProfiles(); }
+  fetchProfiles() {
+    this.profilesStore.fetchProfiles(this.filters).subscribe();
+  }
+  openDeleteDialog(id: number) {
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      data: { confirmationMsg: 'Are you sure you want to delete this profile?' }
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.profilesStore.deleteProfile(id).subscribe(() => {
+          this.snackBar.open('Profile deleted successfully', 'Close', { duration: 2000 });
+          this.fetchProfiles();
+        });
+      }
+    });
+  }
+  getStartIndex(): number {
+    return this.totalProfiles ? (this.filters.page - 1) * this.filters.page_size + 1 : 0;
+  }
+  getEndIndex(): number {
+    return Math.min(this.filters.page * this.filters.page_size, this.totalProfiles);
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.html =====
+<p>add works!</p>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.scss =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Add } from './add';
+describe('Add', () => {
+  let component: Add;
+  let fixture: ComponentFixture<Add>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Add],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Add);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.ts =====
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
+import { StreamsStore } from '../../../../core/services/streams';
+import { IpTvProfilesStore } from '../../../../core/services/ip-tv-profiles-store';
+@Component({
+  selector: 'app-streams-add',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule
+  ],
+  template: `
+    <mat-card>
+      <mat-card-title class="page-title">Add New Stream</mat-card-title>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Title</mat-label>
+              <input matInput formControlName="title" (input)="generateSlug()">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Slug (URL identifier)</mat-label>
+              <input matInput formControlName="slug">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Source Type</mat-label>
+              <mat-select formControlName="source_type">
+                <mat-option value="hls">HLS</mat-option>
+                <mat-option value="rtmp">RTMP</mat-option>
+                <mat-option value="file">File</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Source URL</mat-label>
+              <input matInput formControlName="source_url">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Restrict to Profile (optional)</mat-label>
+              <mat-select formControlName="profile_id" clearable>
+                <mat-option *ngFor="let p of profiles" [value]="p.id">{{ p.title }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="actions">
+            <button mat-raised-button color="primary" type="submit">Save</button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  `,
+  styles: [
+    `.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+     .actions { display: flex; justify-content: flex-end; margin-top: 16px; }`
+  ]
+})
+export class StreamsAddComponent implements OnInit {
+  form!: FormGroup;
+  profiles: any[] = [];
+  constructor(
+    private fb: FormBuilder,
+    private streamsStore: StreamsStore,
+    private profilesStore: IpTvProfilesStore,
+    private router: Router,
+    private snackBar: MatSnackBar
+  ) {}
+  ngOnInit() {
+    this.form = this.fb.group({
+      title: ['', Validators.required],
+      slug: ['', Validators.required],
+      source_url: ['', Validators.required],
+      source_type: ['hls'],
+      profile_id: [null]
+    });
+    this.profilesStore.fetchProfiles().subscribe(() => {
+      this.profilesStore.profiles$.subscribe((data: any[]) => (this.profiles = data));
+    });
+  }
+  generateSlug() {
+    const title = this.form.get('title')?.value;
+    if (title) {
+      const slug = title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+      this.form.patchValue({ slug });
+    }
+  }
+  onSubmit() {
+    if (this.form.invalid) return;
+    this.streamsStore.createStream(this.form.value).subscribe({
+      next: () => {
+        this.snackBar.open('Stream created', 'Close', { duration: 2000 });
+        this.router.navigate(['/ip-tv/streams']);
+      },
+      error: (err: any) => {
+        this.snackBar.open(err.error?.message || 'Failed to create stream', 'Close', { duration: 3000 });
+      }
+    });
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.html =====
+<p>index works!</p>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.scss =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Index } from './index';
+describe('Index', () => {
+  let component: Index;
+  let fixture: ComponentFixture<Index>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Index],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Index);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.ts =====
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+import { MatTableModule } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { RouterLink } from '@angular/router';
+import { StreamsStore } from '../../../../core/services/streams';
+import { Subscription } from 'rxjs';
+@Component({
+  selector: 'app-streams-index',
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatTableModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    RouterLink
+  ],
+  template: `
+    <mat-card>
+      <mat-card-title class="page-title">Streams</mat-card-title>
+      <mat-card-content>
+        <div class="actions">
+          <button mat-raised-button color="primary" [routerLink]="['/ip-tv/streams/add']">Add Stream</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Slug</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let stream of streams">
+              <td>{{ stream.title }}</td>
+              <td>{{ stream.slug }}</td>
+              <td>{{ stream.status }}</td>
+              <td>
+                <button mat-icon-button [matMenuTriggerFor]="menu">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu 
+                  <button mat-menu-item (click)="startStream(stream.id)" [disabled]="stream.status === 'active'">Start</button>
+                  <button mat-menu-item (click)="stopStream(stream.id)" [disabled]="stream.status !== 'active'">Stop</button>
+                  <button mat-menu-item (click)="restartStream(stream.id)" [disabled]="stream.status !== 'active'">Restart</button>
+                  <button mat-menu-item (click)="deleteStream(stream.id)">Delete</button>
+                </mat-menu>
+              </td>
+            </tr>
+            <tr *ngIf="!streams.length">
+              <td colspan="4" class="text-center">No streams found</td>
+            </tr>
+          </tbody>
+        </table>
+      </mat-card-content>
+    </mat-card>
+  `,
+  styles: [
+    `.page-title { padding: 16px; }
+     .actions { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+     table { width: 100%; border-collapse: collapse; }
+     th, td { padding: 8px; text-align: left; border-bottom: 1px solid 
+     .text-center { text-align: center; }`
+  ]
+})
+export class StreamsIndexComponent implements OnInit, OnDestroy {
+  streams: any[] = [];
+  private subs: Subscription[] = [];
+  constructor(private streamsStore: StreamsStore, private snackBar: MatSnackBar) {}
+  ngOnInit() {
+    this.subs.push(this.streamsStore.streams$.subscribe((data: any[]) => (this.streams = data)));
+    this.streamsStore.fetchStreams().subscribe();
+  }
+  ngOnDestroy() { this.subs.forEach(s => s.unsubscribe()); }
+  startStream(id: number) {
+    this.streamsStore.startStream(id).subscribe({
+      error: (err: any) => this.snackBar.open('Failed to start', 'Close', { duration: 3000 })
+    });
+  }
+  stopStream(id: number) {
+    this.streamsStore.stopStream(id).subscribe({
+      error: (err: any) => this.snackBar.open('Failed to stop', 'Close', { duration: 3000 })
+    });
+  }
+  restartStream(id: number) {
+    this.streamsStore.restartStream(id).subscribe({
+      error: (err: any) => this.snackBar.open('Failed to restart', 'Close', { duration: 3000 })
+    });
+  }
+  deleteStream(id: number) {
+    this.streamsStore.deleteStream(id).subscribe({
+      next: () => this.snackBar.open('Stream deleted', 'Close', { duration: 2000 }),
+      error: (err: any) => this.snackBar.open('Failed to delete', 'Close', { duration: 3000 })
+    });
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.html =====
+<p>watch works!</p>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.scss =====
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Watch } from './watch';
+describe('Watch', () => {
+  let component: Watch;
+  let fixture: ComponentFixture<Watch>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Watch],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Watch);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.ts =====
+import { Component } from '@angular/core';
+@Component({
+  selector: 'app-watch',
+  imports: [],
+  templateUrl: './watch.html',
+  styleUrl: './watch.scss',
+})
+export class Watch {}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login\login.html =====
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-title>IPTV Admin Login</mat-card-title>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="email" name="email" type="email">
+          <mat-icon matPrefix>email</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput [(ngModel)]="password" name="password" type="password">
+          <mat-icon matPrefix>lock</mat-icon>
+        </mat-form-field>
+        <div *ngIf="errorMsg" class="error-message">{{ errorMsg }}</div>
+        <button mat-raised-button color="primary" type="submit" [disabled]="loading" class="full-width">
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login\login.scss =====
+.login-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: 
+}
+.login-card {
+  width: 400px;
+  max-width: 90%;
+  padding: 16px;
+}
+.full-width {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.error-message {
+  color: 
+  margin-bottom: 12px;
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login\login.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Login } from './login';
+describe('Login', () => {
+  let component: Login;
+  let fixture: ComponentFixture<Login>;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Login],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Login);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login\login.ts =====
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { AuthService } from '../../core/services/auth.service';
+import { Router } from '@angular/router';
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule
+  ],
+  templateUrl: './login.html'
+})
+export class Login {
+  email = '';
+  password = '';
+  errorMsg = '';
+  loading = false;
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private snackBar: MatSnackBar
+  ) {}
+  onSubmit() {
+    if (!this.email || !this.password) {
+      this.errorMsg = 'Required';
+      return;
+    }
+    this.loading = true;
+    this.errorMsg = '';
+    this.authService.login(this.email, this.password).subscribe({
+      next: () => {
+        this.router.navigate(['/ip-tv']);
+      },
+      error: (err) => {
+        this.errorMsg = err.error?.message || 'Login failed';
+        this.loading = false;
+      },
+      complete: () => (this.loading = false)
+    });
+  }
+}
+
+===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\streams\watch\watch.ts =====
+import { Component, OnInit, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { HttpClient } from '@angular/common/http';
+import Hls from 'hls.js';
+@Component({
+  selector: 'app-streams-watch',
+  standalone: true,
+  imports: [CommonModule, FormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatIconModule],
+  template: `
+    <mat-card>
+      <mat-card-title>Watch Stream</mat-card-title>
+      <mat-card-content>
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Select Stream</mat-label>
+            <mat-select [(ngModel)]="selectedStreamId" (selectionChange)="onStreamSelect()">
+              <mat-option *ngFor="let s of streams" [value]="s.id">{{ s.title }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Username</mat-label>
+            <input matInput [(ngModel)]="username">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput [(ngModel)]="password" type="password">
+          </mat-form-field>
+          <button mat-raised-button color="primary" (click)="loadStream()" [disabled]="loading">
+            {{ loading ? 'Loading...' : 'Play' }}
+          </button>
+        </div>
+        <div *ngIf="sourceUrl" class="mt-4">
+          <video 
+        </div>
+      </mat-card-content>
+    </mat-card>
+  `,
+  styles: [`.row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; } .mt-4 { margin-top: 16px; }`]
+})
+export class StreamsWatchComponent implements OnInit {
+  streams: any[] = [];
+  selectedStreamId: number | null = null;
+  selectedStream: any = null;
+  username = '';
+  password = '';
+  sourceUrl = '';
+  loading = false;
+  private hls: any = null;
+  @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
+  constructor(private http: HttpClient) {}
+  ngOnInit() {
+    this.http.get<any>('/api/streams').subscribe({
+      next: (data) => {
+        this.streams = data.data || data;
+      }
+    });
+  }
+  onStreamSelect() {
+    this.selectedStream = this.streams.find(s => s.id === this.selectedStreamId);
+    this.destroyHls();
+    this.sourceUrl = '';
+  }
+  loadStream() {
+    if (!this.selectedStream || !this.username || !this.password) return;
+    this.loading = true;
+    const url = `http:
+    this.sourceUrl = url;
+    setTimeout(() => {
+      if (this.videoPlayer) {
+        const video = this.videoPlayer.nativeElement;
+        if (Hls.isSupported()) {
+          this.hls = new Hls({
+            xhrSetup: (xhr) => {
+              xhr.setRequestHeader('Authorization', 'Basic ' + btoa(`${this.username}:${this.password}`));
+            }
+          });
+          this.hls.loadSource(url);
+          this.hls.attachMedia(video);
+          this.hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            video.play();
+            this.loading = false;
+          });
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = url;
+          video.play();
+          this.loading = false;
+        }
+      }
+    }, 100);
+  }
+  destroyHls() {
+    if (this.hls) {
+      this.hls.destroy();
+      this.hls = null;
+    }
+    if (this.videoPlayer) {
+      const video = this.videoPlayer.nativeElement;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+}
