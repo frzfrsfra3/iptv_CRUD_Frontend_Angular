@@ -1,18 +1,60 @@
 .layout-container {
   height: 100vh;
+  background-color: var(--app-background);
 }
 
 .sidenav {
-  width: 250px;
+  width: 260px;
+  background-color: var(--app-surface) !important;
+  border-right: 1px solid var(--app-border-color);
+  box-shadow: var(--app-shadow);
+  
+  .sidenav-header {
+    padding: 20px 16px;
+    font-size: 22px;
+    font-weight: 500;
+    color: rgba(0,0,0,0.87);
+    border-bottom: 1px solid var(--app-border-color);
+  }
+
+  .mat-nav-list {
+    padding: 8px 0;
+    .mat-list-item {
+      margin: 4px 8px;
+      border-radius: var(--app-border-radius);
+      &.active-link {
+        background: linear-gradient(72.47deg, var(--app-primary) 22.16%, rgba(115, 103, 240, 0.7) 76.47%) !important;
+        color: white !important;
+        .mat-icon { color: white; }
+      }
+      &:hover {
+        background: rgba(115, 103, 240, 0.08);
+      }
+    }
+  }
+
+  .logout-container {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+  }
 }
 
-.logout-container {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
+.app-toolbar {
+  background-color: var(--app-primary) !important;
+  color: white;
+  .toolbar-title {
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .menu-toggle {
+    margin-right: 12px;
+  }
 }
 
-.content {
-  padding: 16px;
+.content-wrapper {
+  padding: 24px;
+  background-color: var(--app-background);
+  min-height: calc(100vh - 64px);
 }

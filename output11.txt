@@ -1,14 +1,14 @@
 ﻿
 === FILTERED TREE ===
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src
+[DIR] D:\angular\iptv-frontend-angular\src
   |-- index.html
   |-- main.server.ts
   |-- main.ts
   |-- server.ts
   |-- styles.scss
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app
+[DIR] D:\angular\iptv-frontend-angular\src\app
   |-- app.config.server.ts
   |-- app.config.ts
   |-- app.html
@@ -18,16 +18,16 @@
   |-- app.spec.ts
   |-- app.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog
+[DIR] D:\angular\iptv-frontend-angular\src\app\core\components\confirm-dialog
   |-- confirm-dialog.html
   |-- confirm-dialog.scss
   |-- confirm-dialog.spec.ts
   |-- confirm-dialog.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\interceptors
+[DIR] D:\angular\iptv-frontend-angular\src\app\core\interceptors
   |-- auth.interceptor.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services
+[DIR] D:\angular\iptv-frontend-angular\src\app\core\services
   |-- auth.service.ts
   |-- ip-tv-profiles-store.spec.ts
   |-- ip-tv-profiles-store.ts
@@ -39,83 +39,86 @@
   |-- theme.ts
   |-- utils.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout
+[DIR] D:\angular\iptv-frontend-angular\src\app\layouts\default-layout
   |-- default-layout.html
   |-- default-layout.scss
   |-- default-layout.spec.ts
   |-- default-layout.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\activate
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\activate
   |-- activate.component.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\add
   |-- add.html
   |-- add.scss
   |-- add.spec.ts
   |-- add.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\edit
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\edit
   |-- edit.component.html
   |-- edit.component.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending
   |-- pending.html
   |-- pending.scss
   |-- pending.spec.ts
   |-- pending.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\index
   |-- index.html
   |-- index.scss
   |-- index.spec.ts
   |-- index.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add
   |-- add.html
   |-- add.scss
   |-- add.spec.ts
   |-- add.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit
   |-- edit.component.html
   |-- edit.component.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index
   |-- index.html
   |-- index.scss
   |-- index.spec.ts
   |-- index.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\add
   |-- add.html
   |-- add.scss
   |-- add.spec.ts
   |-- add.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\index
   |-- index.html
   |-- index.scss
   |-- index.spec.ts
   |-- index.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch
   |-- watch.html
   |-- watch.scss
   |-- watch.spec.ts
   |-- watch.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\login
   |-- login.html
   |-- login.scss
   |-- login.spec.ts
   |-- login.ts
 
-[DIR] E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\streams\watch
+[DIR] D:\angular\iptv-frontend-angular\src\app\pages\streams\watch
   |-- watch.ts
+
+[DIR] D:\angular\iptv-frontend-angular\src\styles
+  |-- _theme.scss
 
 === FILE CONTENT ===
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\index.html =====
+===== D:\angular\iptv-frontend-angular\src\index.html =====
 <!doctype html>
 <html lang="en">
   <head>
@@ -137,7 +140,7 @@
   </body>
 </html>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\main.server.ts =====
+===== D:\angular\iptv-frontend-angular\src\main.server.ts =====
 import 'zone.js';
 import { BootstrapContext, bootstrapApplication } from '@angular/platform-browser';
 import { App } from './app/app';
@@ -146,7 +149,7 @@ const bootstrap = (context: BootstrapContext) =>
     bootstrapApplication(App, config, context);
 export default bootstrap;
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\main.ts =====
+===== D:\angular\iptv-frontend-angular\src\main.ts =====
 import 'zone.js';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
@@ -154,7 +157,7 @@ import { App } from './app/app';
 bootstrapApplication(App, appConfig)
   .catch(err => console.error(err));
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\server.ts =====
+===== D:\angular\iptv-frontend-angular\src\server.ts =====
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
@@ -216,37 +219,82 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
  */
 export const reqHandler = createNodeRequestHandler(app);
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\styles.scss =====
+===== D:\angular\iptv-frontend-angular\src\styles.scss =====
 @use '@angular/material' as mat;
-html {
-  height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
-  );
+@include mat.core();
+$primary-palette: (
+  50: 
+  100: 
+  200: 
+  300: 
+  400: 
+  500: 
+  600: 
+  700: 
+  800: 
+  900: 
+  contrast: (
+    50: rgba(0,0,0,0.87),
+    100: rgba(0,0,0,0.87),
+    200: rgba(0,0,0,0.87),
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+$my-primary: mat.define-palette($primary-palette, 500);
+$my-accent: mat.define-palette(mat.$indigo-palette, A200, A100, A400);
+$my-warn: mat.define-palette(mat.$red-palette);
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+    warn: $my-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: '"Public Sans", sans-serif'
+  ),
+  density: 0,
+));
+@include mat.all-component-themes($light-theme);
+:root {
+  --app-background: 
+  --app-surface: 
+  --app-primary: 
+  --app-border-color: rgba(0,0,0,0.12);
+  --app-border-radius: 6px;
+  --app-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-background: 
+    --app-surface: 
+    --app-border-color: rgba(255,255,255,0.12);
+    --app-shadow: 0 4px 24px 0 rgba(0,0,0,0.4);
+  }
 }
 body {
-  color-scheme: light;
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+  background-color: var(--app-background);
+  color: rgba(0,0,0,0.87);
+  font-family: 'Public Sans', sans-serif;
   margin: 0;
   height: 100%;
 }
-html,
-body {
-  height: 100%;
-  margin: 0;
-  font-family: Roboto, sans-serif;
+.mat-mdc-card {
+  border-radius: var(--app-border-radius) !important;
+  box-shadow: var(--app-shadow) !important;
+  background-color: var(--app-surface) !important;
+}
+.mat-mdc-raised-button.mat-primary {
+  background: linear-gradient(72.47deg, var(--app-primary) 22.16%, rgba(115, 103, 240, 0.7) 76.47%) !important;
+  box-shadow: 0 2px 6px 0 rgba(115, 103, 240, 0.4) !important;
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.config.server.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\app.config.server.ts =====
 import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
 import { provideServerRendering, withRoutes } from '@angular/ssr';
 import { appConfig } from './app.config';
@@ -258,7 +306,7 @@ const serverConfig: ApplicationConfig = {
 };
 export const config = mergeApplicationConfig(appConfig, serverConfig);
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.config.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\app.config.ts =====
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -274,7 +322,7 @@ export const appConfig: ApplicationConfig = {
   ]
 };
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.html =====
+===== D:\angular\iptv-frontend-angular\src\app\app.html =====
 <style>
   :host {
     --bright-blue: oklch(51.01% 0.274 263.83);
@@ -576,7 +624,7 @@ export const appConfig: ApplicationConfig = {
 </main>
 <router-outlet />
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.routes.server.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\app.routes.server.ts =====
 import { RenderMode, ServerRoute } from '@angular/ssr';
 export const serverRoutes: ServerRoute[] = [
   {
@@ -585,14 +633,16 @@ export const serverRoutes: ServerRoute[] = [
   }
 ];
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.routes.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\app.routes.ts =====
 import { Routes } from '@angular/router';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { DefaultLayout } from './layouts/default-layout/default-layout';
 export const authGuard = () => {
   const router = inject(Router);
-  return localStorage.getItem('token') ? true : router.createUrlTree(['/login']);
+  const isBrowser = typeof window !== 'undefined' && typeof localStorage !== 'undefined';
+  const token = isBrowser ? localStorage.getItem('token') : null;
+  return token ? true : router.createUrlTree(['/login']);
 };
 export const routes: Routes = [
   {
@@ -653,9 +703,9 @@ export const routes: Routes = [
   }
 ];
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\app.scss =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\app.spec.ts =====
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 describe('App', () => {
@@ -677,7 +727,7 @@ describe('App', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\app.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\app.ts =====
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 @Component({
@@ -688,16 +738,16 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {}
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.html =====
+===== D:\angular\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.html =====
 <h2 mat-dialog-title>{{ data.confirmationMsg }}</h2>
 <mat-dialog-actions align="end">
   <button mat-button (click)="onCancel()">Cancel</button>
   <button mat-raised-button color="warn" (click)="onConfirm()">Confirm</button>
 </mat-dialog-actions>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.scss =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ConfirmDialog } from './confirm-dialog';
 describe('ConfirmDialog', () => {
@@ -716,7 +766,7 @@ describe('ConfirmDialog', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\components\confirm-dialog\confirm-dialog.ts =====
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -739,10 +789,13 @@ export class ConfirmDialog {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\interceptors\auth.interceptor.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\interceptors\auth.interceptor.ts =====
 import { HttpInterceptorFn } from '@angular/common/http';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const token = localStorage.getItem('token');
+  let token: string | null = null;
+  if (typeof localStorage !== 'undefined') {
+    token = localStorage.getItem('token');
+  }
   if (token) {
     req = req.clone({
       setHeaders: { Authorization: `Bearer ${token}` }
@@ -751,7 +804,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req);
 };
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\auth.service.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\auth.service.ts =====
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -762,22 +815,29 @@ export class AuthService {
   login(email: string, password: string) {
     return this.http.post<any>('/api/auth/login', { email, password }).pipe(
       tap(res => {
-        localStorage.setItem('token', res.token);
-        localStorage.setItem('user', JSON.stringify(res.user));
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('token', res.token);
+          localStorage.setItem('user', JSON.stringify(res.user));
+        }
       })
     );
   }
   logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+    }
     this.router.navigate(['/login']);
   }
   isLoggedIn(): boolean {
-    return !!localStorage.getItem('token');
+    if (typeof localStorage !== 'undefined') {
+      return !!localStorage.getItem('token');
+    }
+    return false;
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\ip-tv-profiles-store.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\ip-tv-profiles-store.spec.ts =====
 import { TestBed } from '@angular/core/testing';
 import { IpTvProfilesStore } from './ip-tv-profiles-store';
 describe('IpTvProfilesStore', () => {
@@ -791,7 +851,7 @@ describe('IpTvProfilesStore', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\ip-tv-profiles-store.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\ip-tv-profiles-store.ts =====
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, tap } from 'rxjs';
@@ -839,7 +899,7 @@ export class IpTvProfilesStore {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\ip-tv-store.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\ip-tv-store.spec.ts =====
 import { TestBed } from '@angular/core/testing';
 import { IpTvStore } from './ip-tv-store';
 describe('IpTvStore', () => {
@@ -853,7 +913,7 @@ describe('IpTvStore', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\ip-tv-store.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\ip-tv-store.ts =====
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, tap } from 'rxjs';
@@ -923,7 +983,7 @@ export class IpTvStore {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\streams.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\streams.spec.ts =====
 import { TestBed } from '@angular/core/testing';
 import { Streams } from './streams';
 describe('Streams', () => {
@@ -937,7 +997,7 @@ describe('Streams', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\streams.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\streams.ts =====
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, tap } from 'rxjs';
@@ -1002,7 +1062,7 @@ export class StreamsStore {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\theme.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\theme.spec.ts =====
 import { TestBed } from '@angular/core/testing';
 import { Theme } from './theme';
 describe('Theme', () => {
@@ -1016,25 +1076,31 @@ describe('Theme', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\theme.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\theme.ts =====
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private themeSubject = new BehaviorSubject<string>(
-    localStorage.getItem('theme') || 'light'
-  );
+  private themeSubject = new BehaviorSubject<string>('light');
   theme$ = this.themeSubject.asObservable();
+  constructor() {
+    if (typeof localStorage !== 'undefined') {
+      const storedTheme = localStorage.getItem('theme') || 'light';
+      this.themeSubject.next(storedTheme);
+    }
+  }
   set theme(value: string) {
     this.themeSubject.next(value);
-    localStorage.setItem('theme', value);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('theme', value);
+    }
   }
   get theme(): string {
     return this.themeSubject.value;
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\core\services\utils.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\core\services\utils.ts =====
 export function debounce<T extends (...args: any[]) => void>(fn: T, delay: number) {
   let timer: any;
   return (...args: Parameters<T>) => {
@@ -1043,21 +1109,24 @@ export function debounce<T extends (...args: any[]) => void>(fn: T, delay: numbe
   };
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.html =====
+===== D:\angular\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.html =====
 <mat-sidenav-container class="layout-container">
-  <mat-sidenav mode="side" opened class="sidenav">
+  <mat-sidenav 
+    <div class="sidenav-header">
+      <span class="app-logo">IPTV Manager</span>
+    </div>
     <mat-nav-list>
       <a mat-list-item routerLink="/ip-tv" routerLinkActive="active-link">
-        IPTV Customers
+        <mat-icon>television</mat-icon> IPTV Customers
       </a>
-      <a mat-list-item routerLink="/ip-tv/filtered/pending">
-        Pending Customers
+      <a mat-list-item routerLink="/ip-tv/filtered/pending" routerLinkActive="active-link">
+        <mat-icon>pending</mat-icon> Pending Customers
       </a>
-      <a mat-list-item routerLink="/ip-tv/profiles">
-        Profiles
+      <a mat-list-item routerLink="/ip-tv/profiles" routerLinkActive="active-link">
+        <mat-icon>account_circle</mat-icon> Profiles
       </a>
-      <a mat-list-item routerLink="/ip-tv/streams">
-        Streams
+      <a mat-list-item routerLink="/ip-tv/streams" routerLinkActive="active-link">
+        <mat-icon>play_circle</mat-icon> Streams
       </a>
     </mat-nav-list>
     <div class="logout-container">
@@ -1065,33 +1134,77 @@ export function debounce<T extends (...args: any[]) => void>(fn: T, delay: numbe
     </div>
   </mat-sidenav>
   <mat-sidenav-content>
-    <mat-toolbar color="primary">
-      <mat-toolbar-row>IPTV Manager</mat-toolbar-row>
+    <mat-toolbar color="primary" class="app-toolbar">
+      <mat-toolbar-row>
+        <button mat-icon-button (click)="sidenav.toggle()" class="menu-toggle">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="toolbar-title">IPTV Manager</span>
+      </mat-toolbar-row>
     </mat-toolbar>
-    <div class="content">
+    <div class="content-wrapper">
       <router-outlet />
     </div>
   </mat-sidenav-content>
 </mat-sidenav-container>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.scss =====
 .layout-container {
   height: 100vh;
+  background-color: var(--app-background);
 }
 .sidenav {
-  width: 250px;
+  width: 260px;
+  background-color: var(--app-surface) !important;
+  border-right: 1px solid var(--app-border-color);
+  box-shadow: var(--app-shadow);
+  .sidenav-header {
+    padding: 20px 16px;
+    font-size: 22px;
+    font-weight: 500;
+    color: rgba(0,0,0,0.87);
+    border-bottom: 1px solid var(--app-border-color);
+  }
+  .mat-nav-list {
+    padding: 8px 0;
+    .mat-list-item {
+      margin: 4px 8px;
+      border-radius: var(--app-border-radius);
+      &.active-link {
+        background: linear-gradient(72.47deg, var(--app-primary) 22.16%, rgba(115, 103, 240, 0.7) 76.47%) !important;
+        color: white !important;
+        .mat-icon { color: white; }
+      }
+      &:hover {
+        background: rgba(115, 103, 240, 0.08);
+      }
+    }
+  }
+  .logout-container {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+  }
 }
-.logout-container {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
+.app-toolbar {
+  background-color: var(--app-primary) !important;
+  color: white;
+  .toolbar-title {
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .menu-toggle {
+    margin-right: 12px;
+  }
 }
-.content {
-  padding: 16px;
+.content-wrapper {
+  padding: 24px;
+  background-color: var(--app-background);
+  min-height: calc(100vh - 64px);
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DefaultLayout } from './default-layout';
 describe('DefaultLayout', () => {
@@ -1110,7 +1223,7 @@ describe('DefaultLayout', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\layouts\default-layout\default-layout.ts =====
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -1141,7 +1254,7 @@ export class DefaultLayout {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\activate\activate.component.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\activate\activate.component.ts =====
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 @Component({
@@ -1157,7 +1270,7 @@ export class IpTvActivateComponent implements OnInit {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add\add.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\add\add.html =====
 <p>add works!</p>
 <mat-card>
   <mat-card-title class="page-title">
@@ -1218,11 +1331,11 @@ export class IpTvActivateComponent implements OnInit {
   </mat-card-content>
 </mat-card>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add\add.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\add\add.scss =====
 .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
 .form-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add\add.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\add\add.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Add } from './add';
 describe('Add', () => {
@@ -1241,7 +1354,7 @@ describe('Add', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\add\add.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\add\add.ts =====
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
@@ -1276,10 +1389,10 @@ export class Add implements OnInit {
   successSnackBar = false;
   errorSnackBar = false;
   errorMessage = '';
-  generalSettings: any = JSON.parse(localStorage.getItem('generalSettings') || '{}');
-  iptv_password_length = this.generalSettings?.iptv_password_length ?? 8;
-  iptv_password_type = this.generalSettings?.iptv_password_type ?? 'manual';
-  isPasswordDisabled = this.iptv_password_type === 'auto';
+  generalSettings: any = {};
+  iptv_password_length = 8;
+  iptv_password_type = 'manual';
+  isPasswordDisabled = false;
   constructor(
     private fb: FormBuilder,
     private ipTvStore: IpTvStore,
@@ -1288,6 +1401,12 @@ export class Add implements OnInit {
     private snackBar: MatSnackBar
   ) {}
   ngOnInit() {
+    if (typeof localStorage !== 'undefined') {
+      this.generalSettings = JSON.parse(localStorage.getItem('generalSettings') || '{}');
+      this.iptv_password_length = this.generalSettings?.iptv_password_length ?? 8;
+      this.iptv_password_type = this.generalSettings?.iptv_password_type ?? 'manual';
+      this.isPasswordDisabled = this.iptv_password_type === 'auto';
+    }
     this.form = this.fb.group({
       first_name: ['', Validators.required],
       last_name: ['', Validators.required],
@@ -1342,9 +1461,9 @@ export class Add implements OnInit {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\edit\edit.component.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\edit\edit.component.html =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\edit\edit.component.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\edit\edit.component.ts =====
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 @Component({
@@ -1360,7 +1479,7 @@ export class IpTvEditComponent implements OnInit {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.html =====
 <mat-card>
   <mat-card-title class="page-title">
     <div class="d-flex justify-space-between px-2">
@@ -1448,9 +1567,9 @@ export class IpTvEditComponent implements OnInit {
   </mat-card-content>
 </mat-card>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.scss =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Pending } from './pending';
 describe('Pending', () => {
@@ -1469,7 +1588,7 @@ describe('Pending', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\filtered\pending\pending.ts =====
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -1646,7 +1765,7 @@ export class PendingComponent implements OnInit, OnDestroy {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index\index.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\index\index.html =====
 <mat-card>
   <mat-card-title class="page-title">
     <div class="d-flex justify-space-between px-2">
@@ -1734,7 +1853,7 @@ export class PendingComponent implements OnInit, OnDestroy {
   </mat-card-content>
 </mat-card>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index\index.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\index\index.scss =====
 .page-title { padding: 16px; }
 .filters-row { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
 .search-field { width: 250px; }
@@ -1743,7 +1862,7 @@ export class PendingComponent implements OnInit, OnDestroy {
 .text-center { text-align: center; }
 .pagination-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index\index.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\index\index.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Index } from './index';
 describe('Index', () => {
@@ -1762,7 +1881,7 @@ describe('Index', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\index\index.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\index\index.ts =====
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -1886,12 +2005,12 @@ export class Index implements OnInit, OnDestroy {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.html =====
 <p>add works!</p>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.scss =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Add } from './add';
 describe('Add', () => {
@@ -1910,7 +2029,7 @@ describe('Add', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\add\add.ts =====
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
@@ -2001,9 +2120,9 @@ export class ProfilesAddComponent implements OnInit {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit\edit.component.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit\edit.component.html =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit\edit.component.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\edit\edit.component.ts =====
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 @Component({
@@ -2019,12 +2138,12 @@ export class ProfilesEditComponent implements OnInit {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.html =====
 <p>index works!</p>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.scss =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Index } from './index';
 describe('Index', () => {
@@ -2043,7 +2162,7 @@ describe('Index', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\profiles\index\index.ts =====
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -2212,12 +2331,12 @@ export class ProfilesIndexComponent implements OnInit, OnDestroy {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.html =====
 <p>add works!</p>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.scss =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Add } from './add';
 describe('Add', () => {
@@ -2236,7 +2355,7 @@ describe('Add', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\add\add.ts =====
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
@@ -2355,12 +2474,12 @@ export class StreamsAddComponent implements OnInit {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.html =====
 <p>index works!</p>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.scss =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Index } from './index';
 describe('Index', () => {
@@ -2379,7 +2498,7 @@ describe('Index', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\index\index.ts =====
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -2484,12 +2603,12 @@ export class StreamsIndexComponent implements OnInit, OnDestroy {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.html =====
 <p>watch works!</p>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.scss =====
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Watch } from './watch';
 describe('Watch', () => {
@@ -2508,7 +2627,7 @@ describe('Watch', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\ip-tv\streams\watch\watch.ts =====
 import { Component } from '@angular/core';
 @Component({
   selector: 'app-watch',
@@ -2518,7 +2637,7 @@ import { Component } from '@angular/core';
 })
 export class Watch {}
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login\login.html =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\login\login.html =====
 <div class="login-container">
   <mat-card class="login-card">
     <mat-card-title>IPTV Admin Login</mat-card-title>
@@ -2543,7 +2662,7 @@ export class Watch {}
   </mat-card>
 </div>
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login\login.scss =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\login\login.scss =====
 .login-container {
   height: 100vh;
   display: flex;
@@ -2565,7 +2684,7 @@ export class Watch {}
   margin-bottom: 12px;
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login\login.spec.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\login\login.spec.ts =====
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Login } from './login';
 describe('Login', () => {
@@ -2584,7 +2703,7 @@ describe('Login', () => {
   });
 });
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\login\login.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\login\login.ts =====
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -2640,7 +2759,7 @@ export class Login {
   }
 }
 
-===== E:\newiptv\angularfrontend\iptv-frontend-angular\src\app\pages\streams\watch\watch.ts =====
+===== D:\angular\iptv-frontend-angular\src\app\pages\streams\watch\watch.ts =====
 import { Component, OnInit, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -2751,3 +2870,55 @@ export class StreamsWatchComponent implements OnInit {
     }
   }
 }
+
+===== D:\angular\iptv-frontend-angular\src\styles\_theme.scss =====
+@use '@angular/material' as mat;
+$primary-palette: (
+  50: 
+  100: 
+  200: 
+  300: 
+  400: 
+  500: 
+  600: 
+  700: 
+  800: 
+  900: 
+  contrast: (
+    50: rgba(0,0,0,0.87),
+    100: rgba(0,0,0,0.87),
+    200: rgba(0,0,0,0.87),
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+$my-primary: mat.define-palette($primary-palette, 500);
+$my-accent: mat.define-palette(mat.$indigo-palette, A200, A100, A400);
+$my-warn: mat.define-palette(mat.$red-palette);
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+    warn: $my-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: '"Public Sans", sans-serif'
+  ),
+  density: 0,
+));
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+    warn: $my-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: '"Public Sans", sans-serif'
+  ),
+  density: 0,
+));

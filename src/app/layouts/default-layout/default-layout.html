@@ -1,29 +1,36 @@
 <mat-sidenav-container class="layout-container">
-  <mat-sidenav mode="side" opened class="sidenav">
+  <mat-sidenav #sidenav mode="side" opened class="sidenav">
+    <div class="sidenav-header">
+      <span class="app-logo">IPTV Manager</span>
+    </div>
     <mat-nav-list>
       <a mat-list-item routerLink="/ip-tv" routerLinkActive="active-link">
-        IPTV Customers
+        <mat-icon>television</mat-icon> IPTV Customers
       </a>
-      <a mat-list-item routerLink="/ip-tv/filtered/pending">
-        Pending Customers
+      <a mat-list-item routerLink="/ip-tv/filtered/pending" routerLinkActive="active-link">
+        <mat-icon>pending</mat-icon> Pending Customers
       </a>
-      <a mat-list-item routerLink="/ip-tv/profiles">
-        Profiles
+      <a mat-list-item routerLink="/ip-tv/profiles" routerLinkActive="active-link">
+        <mat-icon>account_circle</mat-icon> Profiles
       </a>
-      <a mat-list-item routerLink="/ip-tv/streams">
-        Streams
+      <a mat-list-item routerLink="/ip-tv/streams" routerLinkActive="active-link">
+        <mat-icon>play_circle</mat-icon> Streams
       </a>
     </mat-nav-list>
     <div class="logout-container">
       <button mat-button color="warn" (click)="logout()">Logout</button>
     </div>
   </mat-sidenav>
-
   <mat-sidenav-content>
-    <mat-toolbar color="primary">
-      <mat-toolbar-row>IPTV Manager</mat-toolbar-row>
+    <mat-toolbar color="primary" class="app-toolbar">
+      <mat-toolbar-row>
+        <button mat-icon-button (click)="sidenav.toggle()" class="menu-toggle">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="toolbar-title">IPTV Manager</span>
+      </mat-toolbar-row>
     </mat-toolbar>
-    <div class="content">
+    <div class="content-wrapper">
       <router-outlet />
     </div>
   </mat-sidenav-content>

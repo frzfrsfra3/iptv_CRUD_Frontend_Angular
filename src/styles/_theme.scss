@@ -1,0 +1,58 @@
+// src/styles/_theme.scss
+@use '@angular/material' as mat;
+
+// Define a primary palette (matching Vue’s primary)
+$primary-palette: (
+  50: #f3f2ff,
+  100: #e0ddff,
+  200: #c7c2ff,
+  300: #a89fff,
+  400: #8b7fff,
+  500: #7367f0,
+  600: #5e50e6,
+  700: #4b3fd1,
+  800: #3a30ad,
+  900: #2c2585,
+  contrast: (
+    50: rgba(0, 0, 0, 0.87),
+    100: rgba(0, 0, 0, 0.87),
+    200: rgba(0, 0, 0, 0.87),
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+$my-primary: mat.define-palette($primary-palette, 500);
+$my-accent: mat.define-palette(mat.$indigo-palette, A200, A100, A400);
+$my-warn: mat.define-palette(mat.$red-palette);
+
+// Light theme
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+    warn: $my-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: '"Public Sans", sans-serif'
+  ),
+  density: 0,
+));
+
+// Dark theme (optional)
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+    warn: $my-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: '"Public Sans", sans-serif'
+  ),
+  density: 0,
+));
