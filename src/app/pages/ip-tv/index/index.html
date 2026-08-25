@@ -11,7 +11,7 @@
       <mat-form-field appearance="outline">
         <mat-label>Show</mat-label>
         <mat-select [(ngModel)]="filters.page_size" (selectionChange)="onFilterChange()">
-          <mat-option *ngFor="let size of [10,20,30,50,100]" [value]="size">{{ size }}</mat-option>
+          <mat-option *ngFor="let size of [10,20,30,50,100,500,1000,2000,5000]" [value]="size">{{ size }}</mat-option>
         </mat-select>
       </mat-form-field>
 
